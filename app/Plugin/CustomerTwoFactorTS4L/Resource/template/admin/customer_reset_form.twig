@@ -1,0 +1,12 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{# 会員情報のフォームの外に置く、リセット用のフォーム(ボタンは form 属性でこのフォームを送信する) #}
+<form id="ctf-ts4l-reset-form" method="post" action="{{ url('customer_two_factor_ts4_l_admin_reset', {'id': Customer.id}) }}" style="display:none;">
+    <input type="hidden" name="{{ constant('Eccube\\Common\\Constant::TOKEN_NAME') }}" value="{{ csrf_token(constant('Eccube\\Common\\Constant::TOKEN_NAME')) }}">
+</form>

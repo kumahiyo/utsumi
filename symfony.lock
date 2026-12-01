@@ -161,6 +161,9 @@
     "ec-cube/customergroup": {
         "version": "2.0.1"
     },
+    "ec-cube/customertwofactorts4l": {
+        "version": "1.0.1"
+    },
     "ec-cube/databackup4": {
         "version": "1.0.0"
     },

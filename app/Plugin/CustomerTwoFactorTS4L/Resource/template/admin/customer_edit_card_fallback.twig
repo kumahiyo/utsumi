@@ -1,0 +1,23 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{# 会員編集の画面をカスタマイズしていて差し込む場所が見つからない場合に、画面の下に追加する #}
+<div id="ctf-ts4l-card-fallback" style="display:none;">
+    {{ include('@CustomerTwoFactorTS4L/admin/customer_edit_card.twig') }}
+</div>
+<script>
+    (function () {
+        var wrap = document.getElementById('ctf-ts4l-card-fallback');
+        if (!wrap) { return; }
+        var target = document.querySelector('.c-primaryCol');
+        if (target && wrap.firstElementChild) {
+            target.appendChild(wrap.firstElementChild);
+        }
+        wrap.parentNode.removeChild(wrap);
+    })();
+</script>

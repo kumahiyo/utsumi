@@ -1,0 +1,30 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{% autoescape 'safe_textmail' %}
+※本メールは自動配信メールです。
+
+{{ Customer.name01 }} {{ Customer.name02 }} 様
+
+{{ BaseInfo.shop_name }} へのログインの認証コードをお知らせします。
+
+認証コード：{{ code }}
+
+有効期限：{{ expire_date|date('Y/m/d H:i') }}（{{ expire_minutes }}分間）
+
+ログイン画面の入力欄に、上記の認証コードを入力してください。
+
+※この認証コードは、他の人に教えないでください。
+　当ショップから、お電話やメールで認証コードをお尋ねすることはありません。
+※お心当たりがない場合は、第三者がお客様のパスワードでログインしようとした可能性があります。
+　お手数ですが、パスワードの変更をお願いいたします。
+
+============================================
+{{ BaseInfo.shop_name }}
+{{ url('homepage') }}
+{% endautoescape %}

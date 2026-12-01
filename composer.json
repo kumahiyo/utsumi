@@ -37,6 +37,7 @@
         "ec-cube/categorysalesrankingblock4": "^2.0",
         "ec-cube/coupon4": "^4.1",
         "ec-cube/customergroup": "2.0.4",
+        "ec-cube/customertwofactorts4l": "^1.0",
         "ec-cube/databackup4": "^1.0",
         "ec-cube/deliveryfreeproduct": "^1.1",
         "ec-cube/eccubepaymentlite4": "1.1.2",

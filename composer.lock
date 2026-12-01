@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "462827548e4ffeee562369ce9b4af592",
+    "content-hash": "633660e273e5c5a9ee9d7f646a1ccaa8",
     "packages": [
         {
             "name": "composer/ca-bundle",
@@ -2355,6 +2355,30 @@
                 "id": 2255
             },
             "description": "会員グループ管理プラグイン for EC-CUBE4",
+            "transport-options": {
+                "http": {
+                    "header": [
+                        "X-ECCUBE-KEY: 33f7b3afd5caec1251b7e48149705fff0f2ac3eb"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "ec-cube/customertwofactorts4l",
+            "version": "1.0.1",
+            "dist": {
+                "type": "tar",
+                "url": "https://package-api-c2.ec-cube.net/ec-cube/customertwofactorts4l/1.0.1/CustomerTwoFactorTS4L-1.0.1.tgz"
+            },
+            "require": {
+                "ec-cube/plugin-installer": "~0.0.6 || ^2.0"
+            },
+            "type": "eccube-plugin",
+            "extra": {
+                "code": "CustomerTwoFactorTS4L",
+                "id": 3675
+            },
+            "description": "会員ログイン二段階認証プラグイン",
             "transport-options": {
                 "http": {
                     "header": [

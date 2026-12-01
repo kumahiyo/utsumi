@@ -1,0 +1,13 @@
+# EC-CUBE のバージョンによって、メールの送信に使うサービスが違うため、存在するものだけを渡す(@? は「なければ null」).
+#
+# | サービス                         | 4.2 | 4.3 |
+# |---------------------------------|-----|-----|
+# | mailer.mailer(Symfony Mailer)   |  ○  |  ○  |
+#
+# Symfony Mailer がない環境では、SwiftMailer を使う(MailerCompat).
+services:
+    Plugin\CustomerTwoFactorTS4L\Service\Compat\MailerCompat:
+        autowire: true
+        arguments:
+            $symfonyMailer: '@?mailer.mailer'
+            $swiftMailer: '@?swiftmailer.mailer.default'

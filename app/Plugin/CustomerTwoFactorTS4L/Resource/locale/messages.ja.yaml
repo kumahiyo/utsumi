@@ -1,0 +1,83 @@
+# 会員ログイン二段階認証プラグイン(CustomerTwoFactorTS4L)
+# 画面の文言. メールの文面は「設定 > 店舗設定 > メール設定」で編集する.
+# HTML は含めない(強調や改行はテンプレート側で行う).
+
+# ---------------------------------------------------------------- 共通
+customer_two_factor_ts4_l.common.enabled: 有効
+customer_two_factor_ts4_l.common.disabled: 無効
+customer_two_factor_ts4_l.common.device_count: '%count%台'
+customer_two_factor_ts4_l.common.invalid_request: 不正なリクエストです。もう一度お試しください。
+
+# ---------------------------------------------------------------- 認証コードの入力(ログインの直後)
+customer_two_factor_ts4_l.verify.title: 二段階認証
+customer_two_factor_ts4_l.verify.lead: 'ご登録のメールアドレス（%email%）に、6桁の認証コードをお送りしました。'
+customer_two_factor_ts4_l.verify.lead_lifetime: 'メールに記載された認証コードを入力してください。認証コードの有効期限は%minutes%分です。'
+customer_two_factor_ts4_l.verify.trust: 'この端末を%days%日間記憶する（次回から認証コードの入力を省略）'
+customer_two_factor_ts4_l.verify.trust_note: 共用のパソコンでは、チェックしないでください。
+customer_two_factor_ts4_l.verify.submit: 認証する
+customer_two_factor_ts4_l.verify.resend: 認証コードを再送信
+customer_two_factor_ts4_l.verify.resend_after: '（%seconds%秒後に再送信できます）'
+customer_two_factor_ts4_l.verify.resend_wait: '再送信は%seconds%秒後にできます。'
+customer_two_factor_ts4_l.verify.resent: 認証コードを再送信しました。
+customer_two_factor_ts4_l.verify.not_received: メールが届かない場合は、迷惑メールフォルダもご確認ください。
+customer_two_factor_ts4_l.verify.logout: ログアウトして、別のアカウントでログインする
+customer_two_factor_ts4_l.verify.invalid: '認証コードが正しくありません。（あと%count%回間違えると、しばらくの間ログインできなくなります）'
+customer_two_factor_ts4_l.verify.expired: 認証コードの有効期限が切れています。「認証コードを再送信」から、新しい認証コードを受け取ってください。
+customer_two_factor_ts4_l.verify.send_failed: 認証コードのメールを送信できませんでした。しばらく時間をおいてから、もう一度お試しください。
+customer_two_factor_ts4_l.verify.locked: 認証コードの入力に続けて失敗したため、一時的にログインできなくなっています。
+customer_two_factor_ts4_l.verify.locked_retry: '約%minutes%分後に、もう一度お試しください。'
+customer_two_factor_ts4_l.verify.not_completed: 二段階認証が済んでいません。
+
+# ---------------------------------------------------------------- マイページの設定(会員が任意に有効化する場合)
+customer_two_factor_ts4_l.setting.nav: 二段階認証
+customer_two_factor_ts4_l.setting.title: 二段階認証
+customer_two_factor_ts4_l.setting.description: 二段階認証を有効にすると、ログインのときに、パスワードに加えて、ご登録のメールアドレスに届く6桁の認証コードの入力が必要になります。
+customer_two_factor_ts4_l.setting.description2: パスワードが他の人に知られてしまった場合でも、なりすましによるログインを防ぐことができます。
+customer_two_factor_ts4_l.setting.current: 現在の設定
+customer_two_factor_ts4_l.setting.trusted_devices: 記憶している端末
+customer_two_factor_ts4_l.setting.enable: 二段階認証を有効にする
+customer_two_factor_ts4_l.setting.disable: 二段階認証を無効にする
+customer_two_factor_ts4_l.setting.disable_confirm: 二段階認証を無効にします。よろしいですか？（記憶している端末の情報も削除されます）
+customer_two_factor_ts4_l.setting.enabled_message: 二段階認証を有効にしました。次回のログインから、認証コードの入力が必要になります。
+customer_two_factor_ts4_l.setting.disabled_message: 二段階認証を無効にしました。
+
+# ---------------------------------------------------------------- 管理画面: 設定
+customer_two_factor_ts4_l.admin.nav: 会員ログイン二段階認証
+customer_two_factor_ts4_l.admin.title: 会員ログイン二段階認証
+customer_two_factor_ts4_l.admin.card_mode: 二段階認証の対象
+customer_two_factor_ts4_l.admin.mode: 対象にする会員
+customer_two_factor_ts4_l.admin.mode_optional: 会員がマイページで有効にした場合だけ
+customer_two_factor_ts4_l.admin.mode_required: すべての会員
+customer_two_factor_ts4_l.admin.mode_help_optional: 「会員がマイページで有効にした場合だけ」の場合、マイページに「二段階認証」のメニューが追加され、会員ご自身で有効・無効を切り替えられます。
+customer_two_factor_ts4_l.admin.mode_help_required: 「すべての会員」の場合、すべての会員が、ログインのたびに認証コードの入力を求められます。
+customer_two_factor_ts4_l.admin.card_code: 認証コードとロック
+customer_two_factor_ts4_l.admin.code_lifetime: 認証コードの有効期限
+customer_two_factor_ts4_l.admin.code_lifetime_help: 1〜60分。メールが届くまでに時間がかかる場合は長めにしてください。
+customer_two_factor_ts4_l.admin.max_attempts: ロックするまでの失敗回数
+customer_two_factor_ts4_l.admin.max_attempts_help: 1〜20回。続けて間違えるとロックし、送った認証コードも使えなくします。
+customer_two_factor_ts4_l.admin.lock_minutes: ロックする時間
+customer_two_factor_ts4_l.admin.lock_minutes_help: 1〜1440分。会員編集の「二段階認証をリセット」で、すぐに解除することもできます。
+customer_two_factor_ts4_l.admin.resend_interval: 再送信できるまでの間隔
+customer_two_factor_ts4_l.admin.resend_interval_help: 0〜3600秒。メールの送りすぎを防ぎます。
+customer_two_factor_ts4_l.admin.card_trusted: 端末の記憶
+customer_two_factor_ts4_l.admin.trusted_days: 端末を記憶する日数
+customer_two_factor_ts4_l.admin.trusted_days_help: 0〜365日。会員が「この端末を記憶する」を選ぶと、その端末ではこの日数の間、認証コードの入力を省略します。0にすると、この機能を使いません。
+customer_two_factor_ts4_l.admin.card_mail: 認証コードのメール
+customer_two_factor_ts4_l.admin.mail_help: 'メールの件名と文面は、「設定 > 店舗設定 > メール設定」で編集できます：'
+customer_two_factor_ts4_l.admin.mail_missing: メールテンプレートが見つかりません。プラグインを一度無効にしてから、もう一度有効にしてください。
+customer_two_factor_ts4_l.admin.unit_minutes: 分
+customer_two_factor_ts4_l.admin.unit_seconds: 秒
+customer_two_factor_ts4_l.admin.unit_times: 回
+customer_two_factor_ts4_l.admin.unit_days: 日
+
+# ---------------------------------------------------------------- 管理画面: 会員編集
+customer_two_factor_ts4_l.admin.customer_card: 二段階認証
+customer_two_factor_ts4_l.admin.customer_status: 状態
+customer_two_factor_ts4_l.admin.customer_required_mode: （すべての会員が対象の設定です）
+customer_two_factor_ts4_l.admin.customer_locked: 'ロック中（%date%まで）'
+customer_two_factor_ts4_l.admin.customer_failed: '続けて%count%回失敗'
+customer_two_factor_ts4_l.admin.customer_devices: 記憶している端末
+customer_two_factor_ts4_l.admin.reset: 二段階認証をリセット
+customer_two_factor_ts4_l.admin.reset_confirm: この会員の二段階認証の状態（会員による有効化・ロック・記憶している端末）をリセットします。よろしいですか？
+customer_two_factor_ts4_l.admin.reset_help: ロックの解除と、記憶している端末の削除を行います。会員がマイページで有効にしていた場合は、無効に戻ります。
+customer_two_factor_ts4_l.admin.reset_complete: 二段階認証をリセットしました。

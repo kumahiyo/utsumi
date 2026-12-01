@@ -1,0 +1,86 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{% extends 'default_frame.twig' %}
+
+{% set body_class = 'mypage' %}
+
+{% set mypageno = 'customer_two_factor_ts4_l' %}
+
+{% block stylesheet %}
+<style>
+    .ctf-ts4l-setting__status { font-weight: bold; }
+    .ctf-ts4l-setting__status--on { color: #1a7f37; }
+    .ctf-ts4l-setting__status--off { color: #999; }
+    .ctf-ts4l-setting__desc { line-height: 1.8; margin-bottom: 16px; }
+    .ctf-ts4__success { color: #1a7f37; margin: 8px 0 16px; }
+</style>
+{% endblock %}
+
+{% block main %}
+    <div class="ec-layoutRole__main">
+        <div class="ec-mypageRole">
+            <div class="ec-pageHeader">
+                <h1>{{ 'front.mypage.title'|trans }}/{{ 'customer_two_factor_ts4_l.setting.title'|trans }}</h1>
+            </div>
+            {% include 'Mypage/navi.twig' %}
+        </div>
+        <div class="ec-mypageRole">
+            <div class="ec-off1Grid">
+                <div class="ec-off1Grid__cell">
+                    {% for message in app.session.flashbag.get('ctf_ts4_l.success') %}
+                        <p class="ctf-ts4__success">{{ message }}</p>
+                    {% endfor %}
+                    {% for message in app.session.flashbag.get('ctf_ts4_l.error') %}
+                        <p class="ec-errorMessage">{{ message }}</p>
+                    {% endfor %}
+
+                    <p class="ctf-ts4l-setting__desc">
+                        {{ 'customer_two_factor_ts4_l.setting.description'|trans }}<br>
+                        {{ 'customer_two_factor_ts4_l.setting.description2'|trans }}
+                    </p>
+
+                    <div class="ec-borderedDefs">
+                        <dl>
+                            <dt><label class="ec-label">{{ 'customer_two_factor_ts4_l.setting.current'|trans }}</label></dt>
+                            <dd id="ctf-ts4l-status">
+                                {% if is_enabled %}
+                                    <span class="ctf-ts4l-setting__status ctf-ts4l-setting__status--on">{{ 'customer_two_factor_ts4_l.common.enabled'|trans }}</span>
+                                {% else %}
+                                    <span class="ctf-ts4l-setting__status ctf-ts4l-setting__status--off">{{ 'customer_two_factor_ts4_l.common.disabled'|trans }}</span>
+                                {% endif %}
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><label class="ec-label">{{ 'customer_two_factor_ts4_l.setting.trusted_devices'|trans }}</label></dt>
+                            <dd>{{ 'customer_two_factor_ts4_l.common.device_count'|trans({'%count%': trusted_devices}) }}</dd>
+                        </dl>
+                    </div>
+
+                    <form method="post" action="{{ url('customer_two_factor_ts4_l_setting') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('customer_two_factor_ts4_l_setting') }}">
+                        <div class="ec-RegisterRole__actions">
+                            <div class="ec-off4Grid">
+                                <div class="ec-off4Grid__cell">
+                                    {% if is_enabled %}
+                                        <input type="hidden" name="enabled" value="0">
+                                        <button type="submit" class="ec-blockBtn--cancel"
+                                                onclick="return confirm({{ 'customer_two_factor_ts4_l.setting.disable_confirm'|trans|json_encode }});">{{ 'customer_two_factor_ts4_l.setting.disable'|trans }}</button>
+                                    {% else %}
+                                        <input type="hidden" name="enabled" value="1">
+                                        <button type="submit" class="ec-blockBtn--action">{{ 'customer_two_factor_ts4_l.setting.enable'|trans }}</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

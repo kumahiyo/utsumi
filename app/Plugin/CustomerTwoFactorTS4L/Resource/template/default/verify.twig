@@ -1,0 +1,116 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{% extends 'default_frame.twig' %}
+
+{% set body_class = 'mypage' %}
+
+{% block stylesheet %}
+<style>
+    .ctf-ts4__lead { margin-bottom: 16px; line-height: 1.8; }
+    .ctf-ts4__code input { font-size: 24px; letter-spacing: .4em; text-align: center; height: 56px; }
+    .ctf-ts4__trust { margin: 12px 0 4px; }
+    .ctf-ts4__note { font-size: 13px; color: #666; margin-top: 8px; }
+    .ctf-ts4__success { color: #1a7f37; margin: 8px 0; }
+    .ctf-ts4__locked { padding: 16px; border: 1px solid #de5d50; background: #fdf1f0; margin-bottom: 16px; line-height: 1.8; }
+    .ctf-ts4__resend { margin-top: 16px; text-align: center; }
+    .ctf-ts4__resend button { max-width: 100%; white-space: normal; height: auto; line-height: 1.5; padding-top: 8px; padding-bottom: 8px; }
+    .ctf-ts4__resend button[disabled] { opacity: .5; cursor: not-allowed; }
+    .ctf-ts4__logout { margin-top: 24px; text-align: center; }
+</style>
+{% endblock %}
+
+{% block main %}
+    <div class="ec-role">
+        <div class="ec-pageHeader">
+            <h1>{{ 'customer_two_factor_ts4_l.verify.title'|trans }}</h1>
+        </div>
+        <div class="ec-off2Grid">
+            <div class="ec-off2Grid__cell">
+
+                {% for message in app.session.flashbag.get('ctf_ts4_l.success') %}
+                    <p class="ctf-ts4__success">{{ message }}</p>
+                {% endfor %}
+                {% for message in app.session.flashbag.get('ctf_ts4_l.error') %}
+                    <p class="ec-errorMessage">{{ message }}</p>
+                {% endfor %}
+
+                {% if lock_remaining_minutes > 0 %}
+                    <div class="ctf-ts4__locked" id="ctf-ts4l-locked">
+                        {{ 'customer_two_factor_ts4_l.verify.locked'|trans }}<br>
+                        {{ 'customer_two_factor_ts4_l.verify.locked_retry'|trans({'%minutes%': lock_remaining_minutes}) }}
+                    </div>
+                {% else %}
+                    <p class="ctf-ts4__lead">
+                        {{ 'customer_two_factor_ts4_l.verify.lead'|trans({'%email%': masked_email}) }}<br>
+                        {{ 'customer_two_factor_ts4_l.verify.lead_lifetime'|trans({'%minutes%': code_lifetime}) }}
+                    </p>
+
+                    <form method="post" action="{{ url('customer_two_factor_ts4_l_verify') }}" novalidate>
+                        {{ form_widget(form._token) }}
+                        <div class="ec-login" style="padding-top:20px;">
+                            <div class="ec-input ctf-ts4__code{{ has_errors(form.code) or errors is not empty ? ' error' }}">
+                                {{ form_widget(form.code, {'attr': {'placeholder': '123456', 'autofocus': true}}) }}
+                                {{ form_errors(form.code) }}
+                                {% for error in errors %}
+                                    <p class="ec-errorMessage">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% if form.trust is defined %}
+                                <div class="ec-checkbox ctf-ts4__trust">
+                                    <label>
+                                        {{ form_widget(form.trust, {'label': 'customer_two_factor_ts4_l.verify.trust'|trans({'%days%': trusted_days})}) }}
+                                    </label>
+                                </div>
+                                <p class="ctf-ts4__note">{{ 'customer_two_factor_ts4_l.verify.trust_note'|trans }}</p>
+                            {% endif %}
+                            <div class="ec-login__actions" style="margin-top:16px;">
+                                <button type="submit" class="ec-blockBtn--action">{{ 'customer_two_factor_ts4_l.verify.submit'|trans }}</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <form class="ctf-ts4__resend" method="post" action="{{ url('customer_two_factor_ts4_l_resend') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('customer_two_factor_ts4_l_resend') }}">
+                        <button type="submit" class="ec-inlineBtn" id="ctf-ts4l-resend" data-wait="{{ resend_wait }}"{% if resend_wait > 0 %} disabled{% endif %}>
+                            {{ 'customer_two_factor_ts4_l.verify.resend'|trans }}<span id="ctf-ts4l-resend-wait">{% if resend_wait > 0 %}{{ 'customer_two_factor_ts4_l.verify.resend_after'|trans({'%seconds%': resend_wait}) }}{% endif %}</span>
+                        </button>
+                        <p class="ctf-ts4__note">{{ 'customer_two_factor_ts4_l.verify.not_received'|trans }}</p>
+                    </form>
+                {% endif %}
+
+                <div class="ctf-ts4__logout">
+                    <a class="ec-link" href="{{ url('logout') }}">{{ 'customer_two_factor_ts4_l.verify.logout'|trans }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+<script>
+    (function () {
+        var btn = document.getElementById('ctf-ts4l-resend');
+        if (!btn) { return; }
+        var label = document.getElementById('ctf-ts4l-resend-wait');
+        var wait = parseInt(btn.getAttribute('data-wait'), 10) || 0;
+        var format = {{ 'customer_two_factor_ts4_l.verify.resend_after'|trans({'%seconds%': '__SECONDS__'})|json_encode|raw }};
+        if (wait <= 0) { return; }
+        var timer = setInterval(function () {
+            wait--;
+            if (wait <= 0) {
+                clearInterval(timer);
+                btn.disabled = false;
+                label.textContent = '';
+            } else {
+                label.textContent = format.replace('__SECONDS__', wait);
+            }
+        }, 1000);
+    })();
+</script>
+{% endblock %}

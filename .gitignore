@@ -11,6 +11,7 @@ node_modules
 !/app/Plugin/Securitychecker4
 !/app/Plugin/MailMagazine4
 !/app/Plugin/EccubePaymentLite4
+!/app/Plugin/CustomerTwoFactorTS4L
 /app/PluginData/*
 !/app/PluginData/.gitkeep
 /app/template/*

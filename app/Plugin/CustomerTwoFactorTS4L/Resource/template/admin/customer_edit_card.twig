@@ -1,0 +1,54 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{# 会員編集に表示する「二段階認証」のカード. Bootstrap 4 / 5 の両方のクラス・属性を併記している #}
+<div class="card rounded border-0 mb-4" id="ctf-ts4l-card">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-8"><span class="card-title">{{ 'customer_two_factor_ts4_l.admin.customer_card'|trans }}</span></div>
+            <div class="col-4 text-right text-end">
+                <a data-toggle="collapse" data-bs-toggle="collapse" href="#ctfTs4lStatus" aria-expanded="false" aria-controls="ctfTs4lStatus"><i class="fa fa-angle-up fa-lg"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="collapse show ec-cardCollapse" id="ctfTs4lStatus">
+        <div class="card-body">
+            <div class="row mb-2">
+                <div class="col-3"><span>{{ 'customer_two_factor_ts4_l.admin.customer_status'|trans }}</span></div>
+                <div class="col" id="ctf-ts4l-customer-status">
+                    {% if ctf_ts4_l.enabled %}
+                        <span class="badge badge-success bg-success">{{ 'customer_two_factor_ts4_l.common.enabled'|trans }}</span>
+                        {% if ctf_ts4_l.required_mode %}<span class="small text-muted ml-2 ms-2">{{ 'customer_two_factor_ts4_l.admin.customer_required_mode'|trans }}</span>{% endif %}
+                    {% else %}
+                        <span class="badge badge-secondary bg-secondary">{{ 'customer_two_factor_ts4_l.common.disabled'|trans }}</span>
+                    {% endif %}
+                    {% if ctf_ts4_l.locked %}
+                        <span class="badge badge-danger bg-danger ml-1 ms-1" id="ctf-ts4l-locked-badge">{{ 'customer_two_factor_ts4_l.admin.customer_locked'|trans({'%date%': ctf_ts4_l.lock_until|date('Y/m/d H:i')}) }}</span>
+                    {% elseif ctf_ts4_l.failed_count > 0 %}
+                        <span class="small text-muted ml-2 ms-2">{{ 'customer_two_factor_ts4_l.admin.customer_failed'|trans({'%count%': ctf_ts4_l.failed_count}) }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-3"><span>{{ 'customer_two_factor_ts4_l.admin.customer_devices'|trans }}</span></div>
+                <div class="col">{{ 'customer_two_factor_ts4_l.common.device_count'|trans({'%count%': ctf_ts4_l.trusted_devices}) }}</div>
+            </div>
+            <div class="row">
+                <div class="col-3"></div>
+                <div class="col">
+                    <button type="submit" form="ctf-ts4l-reset-form" class="btn btn-ec-delete" id="ctf-ts4l-reset-button"
+                            {% if not ctf_ts4_l.has_record and ctf_ts4_l.trusted_devices == 0 %}disabled{% endif %}
+                            onclick="return confirm({{ 'customer_two_factor_ts4_l.admin.reset_confirm'|trans|json_encode }});">
+                        {{ 'customer_two_factor_ts4_l.admin.reset'|trans }}
+                    </button>
+                    <p class="small text-muted mt-2 mb-0">{{ 'customer_two_factor_ts4_l.admin.reset_help'|trans }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,3 @@
+# 会員ログイン二段階認証プラグイン(CustomerTwoFactorTS4L)
+# 入力チェックのメッセージ.
+customer_two_factor_ts4_l.verify.code_blank: 認証コードを入力してください。

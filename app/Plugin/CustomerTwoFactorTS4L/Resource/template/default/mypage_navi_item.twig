@@ -1,0 +1,13 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{% if ctf_ts4_l_show_setting|default(false) %}
+<li class="ec-navlistRole__item {% if mypageno|default('') == 'customer_two_factor_ts4_l' %}active{% endif %}">
+    <a href="{{ url('customer_two_factor_ts4_l_setting') }}">{{ 'customer_two_factor_ts4_l.setting.nav'|trans }}</a>
+</li>
+{% endif %}

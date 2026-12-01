@@ -1,0 +1,150 @@
+{#
+This file is part of CustomerTwoFactorTS4L
+
+Copyright(c) トリプレックス・システムズ All Rights Reserved.
+
+For the license information, please view the LICENSE
+file that was distributed with this source code.
+#}
+{#
+  管理画面のデザインのバージョン(Bootstrap 4 / 5)の違いで表示が崩れないよう、
+  余白・バッジ・属性は両方を併記している(例: ml-1 ms-1、badge-primary bg-primary、data-toggle data-bs-toggle).
+#}
+{% extends '@admin/default_frame.twig' %}
+
+{% set menus = ['customer', 'customer_two_factor_ts4_l'] %}
+
+{% block title %}{{ 'customer_two_factor_ts4_l.admin.title'|trans }}{% endblock %}
+{% block sub_title %}{{ 'admin.customer.customer_management'|trans }}{% endblock %}
+
+{% form_theme form '@admin/Form/bootstrap_4_layout.html.twig' %}
+
+{% block stylesheet %}
+<style>
+    .ctf-ts4l-unit { display: flex; align-items: center; }
+    .ctf-ts4l-unit input { width: 120px; }
+    .ctf-ts4l-unit span { margin-left: 8px; white-space: nowrap; }
+    .ctf-ts4l-mode .form-check { margin-bottom: 4px; }
+</style>
+{% endblock %}
+
+{% block main %}
+    <form method="post" action="{{ url('customer_two_factor_ts4_l_admin_config') }}" id="ctf-ts4l-config-form">
+        {{ form_widget(form._token) }}
+        <div class="c-contentsArea__cols">
+            <div class="c-contentsArea__primaryCol">
+                <div class="c-primaryCol">
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header">
+                            <span class="card-title">{{ 'customer_two_factor_ts4_l.admin.card_mode'|trans }}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-2">
+                                <div class="col-3">
+                                    <span>{{ 'customer_two_factor_ts4_l.admin.mode'|trans }}</span>
+                                    <span class="badge badge-primary bg-primary ml-1 ms-1">{{ 'admin.common.required'|trans }}</span>
+                                </div>
+                                <div class="col ctf-ts4l-mode">
+                                    {{ form_widget(form.mode) }}
+                                    {{ form_errors(form.mode) }}
+                                    <small class="text-muted">
+                                        {{ 'customer_two_factor_ts4_l.admin.mode_help_optional'|trans }}<br>
+                                        {{ 'customer_two_factor_ts4_l.admin.mode_help_required'|trans }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header">
+                            <span class="card-title">{{ 'customer_two_factor_ts4_l.admin.card_code'|trans }}</span>
+                        </div>
+                        <div class="card-body">
+                            {% for item in [
+                                {field: form.code_lifetime, unit: 'customer_two_factor_ts4_l.admin.unit_minutes', help: 'customer_two_factor_ts4_l.admin.code_lifetime_help'},
+                                {field: form.max_attempts, unit: 'customer_two_factor_ts4_l.admin.unit_times', help: 'customer_two_factor_ts4_l.admin.max_attempts_help'},
+                                {field: form.lock_minutes, unit: 'customer_two_factor_ts4_l.admin.unit_minutes', help: 'customer_two_factor_ts4_l.admin.lock_minutes_help'},
+                                {field: form.resend_interval, unit: 'customer_two_factor_ts4_l.admin.unit_seconds', help: 'customer_two_factor_ts4_l.admin.resend_interval_help'}
+                            ] %}
+                                <div class="row mb-3">
+                                    <div class="col-3">
+                                        <span>{{ item.field.vars.label|trans }}</span>
+                                        <span class="badge badge-primary bg-primary ml-1 ms-1">{{ 'admin.common.required'|trans }}</span>
+                                    </div>
+                                    <div class="col">
+                                        <div class="ctf-ts4l-unit">
+                                            {{ form_widget(item.field) }}
+                                            <span>{{ item.unit|trans }}</span>
+                                        </div>
+                                        {{ form_errors(item.field) }}
+                                        <small class="text-muted">{{ item.help|trans }}</small>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header">
+                            <span class="card-title">{{ 'customer_two_factor_ts4_l.admin.card_trusted'|trans }}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-2">
+                                <div class="col-3">
+                                    <span>{{ form.trusted_days.vars.label|trans }}</span>
+                                    <span class="badge badge-primary bg-primary ml-1 ms-1">{{ 'admin.common.required'|trans }}</span>
+                                </div>
+                                <div class="col">
+                                    <div class="ctf-ts4l-unit">
+                                        {{ form_widget(form.trusted_days) }}
+                                        <span>{{ 'customer_two_factor_ts4_l.admin.unit_days'|trans }}</span>
+                                    </div>
+                                    {{ form_errors(form.trusted_days) }}
+                                    <small class="text-muted">{{ 'customer_two_factor_ts4_l.admin.trusted_days_help'|trans }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header">
+                            <span class="card-title">{{ 'customer_two_factor_ts4_l.admin.card_mail'|trans }}</span>
+                        </div>
+                        <div class="card-body">
+                            {% if MailTemplate %}
+                                <p class="mb-0">
+                                    {{ 'customer_two_factor_ts4_l.admin.mail_help'|trans }}
+                                    <a href="{{ url('admin_setting_shop_mail_edit', {'id': MailTemplate.id}) }}" id="ctf-ts4l-mail-link">{{ MailTemplate.name }}</a>
+                                </p>
+                            {% else %}
+                                <p class="mb-0 text-danger">{{ 'customer_two_factor_ts4_l.admin.mail_missing'|trans }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="c-conversionArea">
+            <div class="c-conversionArea__container">
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-6">
+                        <div class="c-conversionArea__leftBlockItem">
+                            <a class="c-baseLink" href="{{ url('admin_store_plugin') }}">
+                                <i class="fa fa-backward" aria-hidden="true"></i><span>{{ 'admin.store.plugin.plugin_list'|trans }}</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="row align-items-center justify-content-end">
+                            <div class="col-auto">
+                                <button class="btn btn-ec-conversion px-5" type="submit">{{ 'admin.common.registration'|trans }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+{% endblock %}
