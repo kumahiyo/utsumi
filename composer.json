@@ -52,7 +52,7 @@
         "ec-cube/relatedproduct4": "^4.1",
         "ec-cube/salesreport4": "^4.1",
         "ec-cube/securitychecker4": "4.1.2",
-        "ec-cube/sitekit": "^1.1",
+        "ec-cube/sitekit": "1.1.3",
         "egulias/email-validator": "^2.1",
         "exercise/htmlpurifier-bundle": "^3.1",
         "friendsofphp/php-cs-fixer": "^2.16",
