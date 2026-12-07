@@ -19,7 +19,7 @@ customer_two_factor_ts4_l.verify.resend: 認証コードを再送信
 customer_two_factor_ts4_l.verify.resend_after: '（%seconds%秒後に再送信できます）'
 customer_two_factor_ts4_l.verify.resend_wait: '再送信は%seconds%秒後にできます。'
 customer_two_factor_ts4_l.verify.resent: 認証コードを再送信しました。
-customer_two_factor_ts4_l.verify.not_received: メールが届かない場合は、迷惑メールフォルダもご確認ください。
+customer_two_factor_ts4_l.verify.not_received: メールが届かない場合は、迷惑メールフォルダもご確認の上、「@utsumibiyou-order.com」からの受信を許可してから再送してください。それでも届かない場合はページ下部の公式LINEよりお問合せください。
 customer_two_factor_ts4_l.verify.logout: ログアウトして、別のアカウントでログインする
 customer_two_factor_ts4_l.verify.invalid: '認証コードが正しくありません。（あと%count%回間違えると、しばらくの間ログインできなくなります）'
 customer_two_factor_ts4_l.verify.expired: 認証コードの有効期限が切れています。「認証コードを再送信」から、新しい認証コードを受け取ってください。
