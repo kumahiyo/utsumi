@@ -18,8 +18,8 @@ framework:
     # When using the HTTP Cache, ESI allows to render page fragments separately
     # and with different cache configurations for each fragment
     # https://symfony.com/doc/current/book/http_cache.html#edge-side-includes
-    esi: { enabled: true }
-    fragments: { enabled: true }
+    esi: { enabled: false }
+    fragments: { enabled: false }
     php_errors:
         log: true
     assets:
