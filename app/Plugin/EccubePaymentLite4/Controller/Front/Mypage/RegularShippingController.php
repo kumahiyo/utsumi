@@ -45,6 +45,9 @@ class RegularShippingController extends AbstractController
      */
     public function index(Request $request, RegularOrder $RegularOrder)
     {
+        // マイページからのお届け先変更は受け付けない。handleRequestより前で返し、POSTも処理させない。
+        return $this->redirectToRoute('eccube_payment_lite4_mypage_regular_list');
+
         if (!$this->isActiveRegularService->isActive()) {
             return $this->redirectToRoute('mypage');
         }

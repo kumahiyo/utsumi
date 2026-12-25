@@ -71,8 +71,7 @@ class AddRegularNavEventSubscriber implements EventSubscriberInterface
             if ($this->isMypageRegularSettingService->handle(MyPageRegularSetting::NEXT_DELIVERY_DATE)) {
                 $event->addSnippet('@EccubePaymentLite4/default/Mypage/RegularNav/next_delivery_date.twig');
             }
-            // お届け先変更は管理画面で表示、非表示の制御を行わない。
-            $event->addSnippet('@EccubePaymentLite4/default/Mypage/RegularNav/shipping.twig');
+            // お届け先変更はマイページで受け付けないため表示しない。
             if ($this->isMypageRegularSettingService->handle(MyPageRegularSetting::NUMBER_OR_ITEMS)) {
                 $event->addSnippet('@EccubePaymentLite4/default/Mypage/RegularNav/product_quantity.twig');
             }
@@ -91,9 +90,7 @@ class AddRegularNavEventSubscriber implements EventSubscriberInterface
         // ステータスが休止の場合
         if ($RegularStatus->getId() === RegularStatus::SUSPEND) {
             $event->addSnippet('@EccubePaymentLite4/default/Mypage/RegularNav/detail.twig');
-            // お届け先変更は管理画面で表示、非表示の制御を行わない。
-            $event->addSnippet('@EccubePaymentLite4/default/Mypage/RegularNav/shipping.twig');
-
+            // お届け先変更はマイページで受け付けないため表示しない。
             if ($this->isMypageRegularSettingService->handle(MyPageRegularSetting::NUMBER_OR_ITEMS)) {
                 $event->addSnippet('@EccubePaymentLite4/default/Mypage/RegularNav/product_quantity.twig');
             }
